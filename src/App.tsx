@@ -2,18 +2,20 @@ import { useEffect } from "react";
 import getData from "./data-retrieve";
 import { CategoryList } from "./components/category-list";
 import ProductList from "./components/product-list";
-import { useProductStore } from "./store";
+import { useProductStore, useUrlStore } from "./store";
 import "./App.css";
 
 export default function App() {
+  const path = useUrlStore((state) => state.path);
+
   useEffect(() => {
-    loadProducts();
-  }, []);
+    loadProducts(path);
+  }, [path]);
 
   const addProducts = useProductStore((state) => state.setProducts);
 
-  async function loadProducts() {
-    const data = await getData("");
+  async function loadProducts(path?: string) {
+    const data = await getData(path);
     addProducts(data.products);
   }
 
