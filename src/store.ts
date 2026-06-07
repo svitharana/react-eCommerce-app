@@ -4,17 +4,22 @@ interface Product {
     id: number;
     title: string;
     price: number;
-    category: string;
+    description: string
 }
 
 interface ProductStoreState {
     products: Product[];
     setProducts: (items: Product[]) => void
 }
+interface Params {
+    q: string;
+}
 
 interface UrlStore {
-    path?: string;
+    path: string;
+    params: Params;
     setPath: (path: string) => void
+    setParams: (params: Params) => void
 }
 
 export const useProductStore = create<ProductStoreState>((set) => ({
@@ -24,7 +29,11 @@ export const useProductStore = create<ProductStoreState>((set) => ({
 
 export const useUrlStore = create<UrlStore>((set) => ({
     path: "",
+    params: {q: ""},
     setPath: (path) => {
         set(() => ({path: path}))
+    },
+    setParams: (params) => {
+        set(() => ({params: params}))
     }
 }))
