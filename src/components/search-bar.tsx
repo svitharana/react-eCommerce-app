@@ -2,9 +2,7 @@ import { useState } from "react";
 import { useUrlStore } from "../store";
 
 export default function SearchBar() {
-  const setPath = useUrlStore((state) => state.setPath);
-
-  const setParams = useUrlStore((state) => state.setParams);
+  const { setPath, params, setParams } = useUrlStore();
 
   const [value, setValue] = useState("");
   return (
@@ -18,7 +16,7 @@ export default function SearchBar() {
       <button
         onClick={() => {
           setPath("/search");
-          setParams({ q: value });
+          setParams({ ...params, q: value });
         }}
       >
         Search
