@@ -1,11 +1,11 @@
 .app-container {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr) 280px;
   grid-template-rows: auto auto 1fr;
   grid-template-areas:
-    "category-panel search-panel"
-    "category-panel sort-menu"
-    "category-panel product-panel";
+    "category-panel search-panel cart-panel"
+    "category-panel sort-menu cart-panel"
+    "category-panel product-panel cart-panel";
   gap: 24px;
 }
 
@@ -23,4 +23,8 @@
 
 .product-panel {
   grid-area: product-panel;
+}
+
+.cart-panel {
+  grid-area: cart-panel;
 }
